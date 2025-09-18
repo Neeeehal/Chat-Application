@@ -11,7 +11,7 @@ import chatRoutes from "./routes/chat.route.js";
 import { connectDB } from "./lib/db.js";
 
 const app = express();
-const PORT = process.env.PORT;
+
 
 const __dirname = path.resolve();
 
@@ -37,6 +37,8 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
   connectDB();
